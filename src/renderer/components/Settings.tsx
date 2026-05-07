@@ -11,6 +11,7 @@ import {
   Row,
   Col,
   Slider,
+  Input,
   message,
 } from 'antd';
 import {
@@ -27,6 +28,7 @@ interface SettingsProps {
   settings: {
     watermarkPath?: string;
     enableCompression: boolean;
+    outputSuffix: string;
     defaultPosition: { x: number; y: number };
     defaultOpacity: number;
     defaultScale: number;
@@ -39,6 +41,7 @@ const Settings: React.FC<SettingsProps> = ({ settings, onSave }) => {
   const [enableCompression, setEnableCompression] = useState(settings.enableCompression);
   const [watermarkPath, setWatermarkPath] = useState<string>(settings.watermarkPath || '');
   const [watermarkPreview, setWatermarkPreview] = useState<string>('');
+  const [outputSuffix, setOutputSuffix] = useState(settings.outputSuffix || 'watermark');
   
   // 水印参数
   const [position, setPosition] = useState<{ x: number; y: number }>(settings.defaultPosition);
@@ -48,8 +51,10 @@ const Settings: React.FC<SettingsProps> = ({ settings, onSave }) => {
   useEffect(() => {
     form.setFieldsValue({
       enableCompression: settings.enableCompression,
+      outputSuffix: settings.outputSuffix || 'watermark',
     });
     setEnableCompression(settings.enableCompression);
+    setOutputSuffix(settings.outputSuffix || 'watermark');
     if (settings.watermarkPath) {
       setWatermarkPath(settings.watermarkPath);
       loadWatermarkPreview(settings.watermarkPath);
@@ -76,6 +81,7 @@ const Settings: React.FC<SettingsProps> = ({ settings, onSave }) => {
         setWatermarkPath(path);
         loadWatermarkPreview(path);
         await window.electronAPI.saveWatermarkPath(path);
+        onSave({ watermarkPath: path });
         message.success('水印已选择并保存');
       }
     } catch (error) {
@@ -87,6 +93,7 @@ const Settings: React.FC<SettingsProps> = ({ settings, onSave }) => {
     const values = form.getFieldsValue();
     onSave({
       enableCompression: values.enableCompression,
+      outputSuffix: values.outputSuffix || 'watermark',
       defaultPosition: position,
       defaultOpacity: opacity,
       defaultScale: scale,
@@ -284,6 +291,21 @@ const Settings: React.FC<SettingsProps> = ({ settings, onSave }) => {
                   style={{ marginTop: 16 }}
                 />
               )}
+              
+              <Form.Item
+                name="outputSuffix"
+                label="输出文件后缀"
+                extra="处理后的视频文件名会添加此前缀"
+              >
+                <Input 
+                  placeholder="watermark" 
+                  style={{ maxWidth: 300 }}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    setOutputSuffix(value || 'watermark');
+                  }}
+                />
+              </Form.Item>
             </Form>
           </Card>
         </Col>
@@ -326,7 +348,7 @@ const Settings: React.FC<SettingsProps> = ({ settings, onSave }) => {
             description={
               <ul style={{ margin: 0, paddingLeft: 16, fontSize: 12 }}>
                 <li>需要安装 FFmpeg 才能正常使用</li>
-                <li>处理后的视频文件名会添加 _watermark 后缀</li>
+                <li>处理后的视频文件名会添加 _{outputSuffix} 后缀</li>
                 <li>建议使用透明背景的水印图片(PNG格式)</li>
               </ul>
             }

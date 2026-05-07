@@ -9,16 +9,19 @@ export interface ElectronAPI {
     position: { x: number; y: number };
     opacity: number;
     scale: number;
+    outputSuffix: string;
   }) => Promise<{ success: boolean; error?: string }>;
   getSettings: () => Promise<{
     watermarkPath?: string;
     enableCompression: boolean;
+    outputSuffix: string;
     defaultPosition?: { x: number; y: number };
     defaultOpacity?: number;
   }>;
   saveSettings: (settings: {
     watermarkPath?: string;
     enableCompression: boolean;
+    outputSuffix: string;
     defaultPosition?: { x: number; y: number };
     defaultOpacity?: number;
   }) => Promise<boolean>;

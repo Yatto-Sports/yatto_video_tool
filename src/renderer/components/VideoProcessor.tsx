@@ -28,6 +28,7 @@ interface VideoProcessorProps {
   settings: {
     watermarkPath?: string;
     enableCompression: boolean;
+    outputSuffix: string;
     defaultPosition: { x: number; y: number };
     defaultOpacity: number;
     defaultScale: number;
@@ -125,7 +126,7 @@ const VideoProcessor: React.FC<VideoProcessorProps> = ({ settings, onOpenSetting
       const nameParts = fileName.split('.');
       const ext = nameParts.pop() || '';
       const name = nameParts.join('.');
-      const outputPath = `${dirPath}/${name}_watermark.${ext}`;
+      const outputPath = `${dirPath}/${name}_${settings.outputSuffix}.${ext}`;
       
       await window.electronAPI.openFolder(outputPath);
     } catch (error) {
@@ -172,6 +173,7 @@ const VideoProcessor: React.FC<VideoProcessorProps> = ({ settings, onOpenSetting
         position: settings.defaultPosition,
         opacity: settings.defaultOpacity,
         scale: settings.defaultScale,
+        outputSuffix: settings.outputSuffix,
       });
 
       if (result.success) {

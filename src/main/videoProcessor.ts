@@ -9,6 +9,7 @@ export interface WatermarkOptions {
   position: { x: number; y: number };
   opacity: number;
   scale: number;
+  outputSuffix: string;
   enableCompression: boolean;
   onProgress?: (progress: number) => void;
 }
@@ -94,13 +95,13 @@ export class VideoProcessor {
   }
 
   public async addWatermark(options: WatermarkOptions): Promise<string> {
-    const { videoPath, watermarkPath, position, opacity, scale, enableCompression, onProgress } = options;
+    const { videoPath, watermarkPath, position, opacity, scale, outputSuffix, enableCompression, onProgress } = options;
 
     // 生成输出文件路径
     const parsedPath = path.parse(videoPath);
     const outputPath = path.join(
       parsedPath.dir,
-      `${parsedPath.name}_watermark${parsedPath.ext}`
+      `${parsedPath.name}_${outputSuffix}${parsedPath.ext}`
     );
 
     // 如果输出文件已存在，先删除

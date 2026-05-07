@@ -5,6 +5,7 @@ import path from 'path';
 export interface AppSettings {
   watermarkPath?: string;
   enableCompression: boolean;
+  outputSuffix: string;
   defaultPosition: { x: number; y: number };
   defaultOpacity: number;
   defaultScale: number;
@@ -12,6 +13,7 @@ export interface AppSettings {
 
 const DEFAULT_SETTINGS: AppSettings = {
   enableCompression: false,
+  outputSuffix: 'watermark',
   defaultPosition: { x: 20, y: 20 },
   defaultOpacity: 0.8,
   defaultScale: 0.15,

@@ -87,6 +87,7 @@ ipcMain.handle('process-videos', async (event, options) => {
         position: options.position,
         opacity: options.opacity,
         scale: options.scale,
+        outputSuffix: options.outputSuffix || settings.outputSuffix || 'watermark',
         enableCompression: settings.enableCompression,
         onProgress: (progress) => {
           event.sender.send('processing-progress', {

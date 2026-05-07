@@ -16,6 +16,7 @@ const { Content, Header } = Layout;
 interface AppSettings {
   watermarkPath?: string;
   enableCompression: boolean;
+  outputSuffix: string;
   defaultPosition: { x: number; y: number };
   defaultOpacity: number;
   defaultScale: number;
@@ -24,6 +25,7 @@ interface AppSettings {
 const App: React.FC = () => {
   const [settings, setSettings] = useState<AppSettings>({
     enableCompression: false,
+    outputSuffix: 'watermark',
     defaultPosition: { x: 20, y: 20 },
     defaultOpacity: 0.8,
     defaultScale: 0.15,
