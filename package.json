@@ -50,7 +50,8 @@
           "target": "portable",
           "arch": ["x64"]
         }
-      ]
+      ],
+      "sign": false
     },
     "nsis": {
       "oneClick": false,
